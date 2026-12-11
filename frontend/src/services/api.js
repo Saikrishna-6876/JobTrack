@@ -1,7 +1,8 @@
-import axios from 'axios';
+
+const API_BASE_URL = "https://jobtrack-backend-a7ql.onrender.com";import axios from 'axios';
 
 const api = axios.create({
-    baseURL: "http://127.0.0.1:8000/",
+    baseURL: `${API_BASE_URL}/`,
 });
 
 // Request Interceptor
@@ -57,7 +58,7 @@ api.interceptors.response.use(
                 }
 
                 const response = await axios.post(
-                    "http://127.0.0.1:8000/api/auth/token/refresh/",
+                    `${API_BASE_URL}/api/auth/token/refresh/`,
                     {
                         refresh: refreshToken
                     }
